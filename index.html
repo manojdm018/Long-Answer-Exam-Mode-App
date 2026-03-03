@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Long Answer Exam Mode</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Long Answer Exam Mode</h1>
+      <div class="header-controls">
+        <div class="mode-switch" role="group" aria-label="Select mode">
+          <button id="examModeBtn" class="mode-btn active">Exam Mode</button>
+          <button id="practiceModeBtn" class="mode-btn">Practice Mode</button>
+        </div>
+        <div id="timer" class="timer" aria-live="polite">10:00</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="question-panel">
+        <p id="questionCount" class="muted"></p>
+        <h2 id="questionText" class="question-text"></h2>
+        <textarea
+          id="answerInput"
+          class="answer-box"
+          placeholder="Write your long answer here..."
+          rows="12"
+        ></textarea>
+        <div class="actions">
+          <button id="submitBtn" class="primary">Submit Answer</button>
+          <button id="nextBtn" class="secondary" disabled>Next Question</button>
+          <button id="resetBtn" class="danger">Reset Progress</button>
+        </div>
+      </section>
+
+      <section id="feedbackPanel" class="feedback-panel hidden">
+        <h3>Evaluation</h3>
+        <p id="scoreText" class="score"></p>
+        <div>
+          <h4>Missing Keywords</h4>
+          <div id="missingKeywords" class="keywords"></div>
+        </div>
+        <div>
+          <h4>Model Answer</h4>
+          <p id="modelAnswer" class="model-answer"></p>
+        </div>
+      </section>
+
+      <section class="result-panel">
+        <h3>Saved Results</h3>
+        <div id="resultsSummary" class="summary muted">No attempts recorded yet.</div>
+        <ul id="recentResults" class="results-list"></ul>
+      </section>
+
+      <section class="weak-panel">
+        <h3>Weak Questions (Score &lt; 6)</h3>
+        <ul id="weakQuestions" class="weak-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
